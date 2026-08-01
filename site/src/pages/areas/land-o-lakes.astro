@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://floridanewhomes.info/' },
+      { '@type': 'ListItem', position: 2, name: 'Communities', item: 'https://floridanewhomes.info/areas/wesley-chapel.html' },
+      { '@type': 'ListItem', position: 3, name: "Land O' Lakes" },
+    ],
+  },
+];
+---
+<BaseLayout
+  title="New Construction Homes in Land O' Lakes, FL | Florida New Homes"
+  description="Compare new-construction communities, lake and trail amenities, and builder incentives in Land O' Lakes, FL with Bharath Kadiyala."
+  path="/areas/land-o-lakes.html"
+  schema={schema}
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">Communities / Land O' Lakes</p>
+      <h1>New construction in Land O' Lakes, FL</h1>
+      <p class="lede">Lakes, trails, and a fast-growing corridor of new-home communities just north of Tampa and Wesley Chapel.</p>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="container two-col">
+      <article>
+        <h2>Why buyers look at Land O' Lakes</h2>
+        <p>Land O' Lakes sits just west of Wesley Chapel along the SR-54/SR-56 corridor, and has attracted a steady wave of new-construction communities built around its namesake lakes, wooded lots, and expanding trail network. It tends to appeal to buyers who want new-home construction with a slightly more suburban, less densely built feel than neighboring Wesley Chapel, while still staying within easy reach of the same retail, medical, and highway infrastructure.</p>
+
+        <h2>What kinds of communities are here</h2>
+        <p>Expect a mix of mid-size master-planned communities with community pools and trail systems, along with smaller enclaves built around specific lakes or larger, treed homesites. Several builders offer both single-family and villa/townhome products within the same broader community, which is useful if a buyer wants flexibility on lot size without changing neighborhoods.</p>
+
+        <h2>Price ranges and ownership costs</h2>
+        <p>New construction here generally runs from the high-$300s for attached and smaller single-family plans up through the $600,000s for larger homesites and premium lake or conservation views. As in Wesley Chapel, many communities carry a CDD assessment alongside HOA dues — worth comparing carefully, since it directly affects the real monthly cost of ownership.</p>
+
+        <h2>Commute and location</h2>
+        <p>Land O' Lakes is roughly 30–35 minutes from downtown Tampa via US-41 or I-75, with local access to Wesley Chapel's retail and medical corridor a short drive east.</p>
+
+        <p class="note">Representative information for general orientation only. Not an identified property currently offered for sale. Pricing, incentives, and CDD/HOA fees change without notice.</p>
+      </article>
+      <aside><LeadForm /></aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .page-hero .lede { max-width: 640px; font-size: 1.05rem; }
+  .content-grid { padding-top: 0; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  aside { position: sticky; top: 90px; }
+</style>

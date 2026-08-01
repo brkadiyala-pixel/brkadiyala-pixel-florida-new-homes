@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+---
+<BaseLayout
+  title="Tampa Bay Housing Market | Florida New Homes"
+  description="Current Tampa Bay housing market data: population growth, median sale price, and selling times, with context for new-construction buyers."
+  path="/tampa-market.html"
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">Market</p>
+      <h1>Tampa Bay housing market highlights</h1>
+      <p class="lede">A quick, sourced snapshot of the numbers that matter most to new-construction buyers.</p>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="container two-col">
+      <article>
+        <div class="stat-grid">
+          <div class="stat"><span class="num">413,554</span><span class="label">Tampa population (2025 estimate)</span></div>
+          <div class="stat"><span class="num">7.3%</span><span class="label">Population growth from 2020 base</span></div>
+          <div class="stat"><span class="num">$442,585</span><span class="label">Median sale price, May 2026</span></div>
+          <div class="stat"><span class="num">41 days</span><span class="label">Approximate recent selling time</span></div>
+        </div>
+        <p class="note">Sources: U.S. Census Bureau 2025 population estimate and Redfin Tampa housing-market reporting, reviewed July 2026.</p>
+
+        <h2>What this means for new-construction buyers</h2>
+        <p>Sustained population growth keeps demand for new inventory steady across Tampa Bay's outer suburbs, which is part of why builders continue actively releasing new sections in Wesley Chapel, Land O' Lakes, and similar corridors. A median 41-day selling time reflects the resale market broadly — new-construction timelines run on a separate track tied to the builder's build schedule rather than local days-on-market.</p>
+        <p>Median sale price is a blended market-wide figure across resale and new construction, price points, and property types — it's a directional signal, not a substitute for pricing specific to the community and floor plan you're considering.</p>
+
+        <p class="note">Market information changes and is not a guarantee of current pricing, future value, or selling time.</p>
+      </article>
+      <aside><LeadForm /></aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .page-hero .lede { max-width: 640px; font-size: 1.05rem; }
+  .content-grid { padding-top: 0; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .stat .num { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--gulf-deep); }
+  .stat .label { font-size: 0.82rem; color: var(--ink-soft); }
+  aside { position: sticky; top: 90px; }
+</style>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Bharath Kadiyala',
+    jobTitle: 'Real Estate Agent, New Construction Specialist',
+    telephone: '+1-813-400-0620',
+    worksFor: { '@type': 'Organization', name: 'Dalton Wade, Inc.' },
+  },
+};
+---
+<BaseLayout
+  title="About Bharath Kadiyala | Florida New Homes"
+  description="Bharath Kadiyala is a Tampa Bay new-construction specialist affiliated with Dalton Wade, Inc., Florida License #BK3462426."
+  path="/about.html"
+  schema={schema}
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h1>Bharath Kadiyala</h1>
+      <p class="lede">New-construction specialist serving Wesley Chapel, Land O' Lakes, Lutz, Odessa, and Tampa.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container narrow">
+      <p>Bharath Kadiyala focuses specifically on new-construction transactions across Tampa Bay's fastest-growing corridors. That focus means spending time in builder sales offices and design centers across multiple communities every month — tracking which incentives are actually being honored, which floor plans hold resale value, and where CDD/HOA structures differ meaningfully between otherwise similar communities.</p>
+      <p>Bharath is a Florida-licensed real estate agent (License #BK3462426), affiliated with Dalton Wade, Inc. (Florida Firm License #CQ1047837), a licensed brokerage headquartered in St. Petersburg, FL.</p>
+      <p>In most new-construction transactions, the builder pays the buyer's agent commission directly — meaning working with Bharath typically carries no direct cost to the buyer. Representation, duties, and compensation are always established through a separate written agreement before any representation begins.</p>
+
+      <h2>Get in touch</h2>
+      <p>Call or text <a href="tel:+18134000620">(813) 400-0620</a>, or use the concierge in the corner of any page to start with a quick, no-pressure conversation about what you're looking for.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .narrow { max-width: 720px; }
+</style>

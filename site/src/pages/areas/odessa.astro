@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://floridanewhomes.info/' },
+    { '@type': 'ListItem', position: 2, name: 'Communities', item: 'https://floridanewhomes.info/areas/wesley-chapel.html' },
+    { '@type': 'ListItem', position: 3, name: 'Odessa' },
+  ],
+}];
+---
+<BaseLayout
+  title="New Construction Homes in Odessa, FL | Florida New Homes"
+  description="Explore larger-lot and luxury new-construction communities in Odessa, FL with Bharath Kadiyala of Dalton Wade, Inc."
+  path="/areas/odessa.html"
+  schema={schema}
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">Communities / Odessa</p>
+      <h1>New construction in Odessa, FL</h1>
+      <p class="lede">Larger-lot settings and luxury new-home communities with easy access to Tampa's western suburbs.</p>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="container two-col">
+      <article>
+        <h2>Why buyers look at Odessa</h2>
+        <p>Odessa sits between Lutz and the Suncoast Parkway corridor, and draws buyers looking for more land and a quieter setting without giving up a reasonable commute into Tampa. New-construction supply is smaller than in Wesley Chapel or Land O' Lakes, but skews toward larger lots and higher-end finishes.</p>
+
+        <h2>What kinds of communities are here</h2>
+        <p>Gated luxury communities on quarter-acre-plus homesites are the norm, often with equestrian-friendly zoning nearby and a mix of custom and semi-custom builders. A handful of newer master-planned communities have also brought more traditional production-home options into the area.</p>
+
+        <h2>Price ranges and ownership costs</h2>
+        <p>Odessa new construction typically starts in the $500,000s, with luxury and larger-lot homes extending well above $1 million. HOA structures vary widely by community; CDD assessments are less common here than in Wesley Chapel.</p>
+
+        <h2>Commute and location</h2>
+        <p>Odessa is roughly 30–35 minutes from downtown Tampa via the Veterans Expressway/Suncoast Parkway.</p>
+
+        <p class="note">Representative information for general orientation only. Not an identified property currently offered for sale. Pricing and availability change without notice.</p>
+      </article>
+      <aside><LeadForm /></aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .page-hero .lede { max-width: 640px; font-size: 1.05rem; }
+  .content-grid { padding-top: 0; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  aside { position: sticky; top: 90px; }
+</style>

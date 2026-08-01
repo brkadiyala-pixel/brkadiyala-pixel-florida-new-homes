@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout
+  title="New Construction Guides | Florida New Homes"
+  description="Plain-English guides to buying new construction in Tampa Bay: CDD fees, builder incentives, contracts, and more."
+  path="/blog.html"
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">Guides</p>
+      <h1>New-construction guides</h1>
+      <p class="lede">Practical, plain-English explainers for Tampa Bay new-home buyers.</p>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="post-grid">
+        {posts.map((post) => (
+          <a class="card post-card" href={`/blog/${post.slug}.html`}>
+            <span class="date">{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .post-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 700px) { .post-grid { grid-template-columns: 1fr; } }
+  .post-card { display: block; padding: 26px; color: var(--ink); }
+  .post-card:hover { text-decoration: none; border-color: var(--gulf); }
+  .post-card .date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+</style>

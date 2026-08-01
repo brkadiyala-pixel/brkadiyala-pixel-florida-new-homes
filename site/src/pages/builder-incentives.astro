@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+---
+<BaseLayout
+  title="Builder Incentives Explained | Florida New Homes"
+  description="How new-construction builder incentives work in Tampa Bay — rate buydowns, closing cost credits, and design center credits — and how to compare them."
+  path="/builder-incentives.html"
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">Incentives</p>
+      <h1>Builder incentives, explained plainly</h1>
+      <p class="lede">Builders advertise incentives constantly. Here's what the common ones actually mean.</p>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="container two-col">
+      <article>
+        <h2>Interest rate buydowns</h2>
+        <p>A builder or its preferred lender covers points to lower your mortgage rate — either for the life of the loan or temporarily for the first 1–3 years (a "2-1 buydown," for example). Temporary buydowns lower payments early but revert to the full rate later, so it's worth modeling your payment at the reverted rate, not just the intro rate.</p>
+
+        <h2>Closing cost credits</h2>
+        <p>A set dollar amount applied toward your closing costs, often contingent on using the builder's preferred lender and title company. Worth comparing against what an outside lender might offer on rate — the "free" credit sometimes costs more in rate over the life of the loan.</p>
+
+        <h2>Design center / structural credits</h2>
+        <p>Credit applied toward options and upgrades chosen at the design center. These typically cannot be converted to cash or applied to the base price, so their value depends on how many upgrades you'd have purchased anyway.</p>
+
+        <h2>Why the same incentive isn't equal everywhere</h2>
+        <p>A $15,000 closing cost credit means something different on a $380,000 home than on a $650,000 home, and a different thing again depending on the lot premium already built into that price. Incentives also shift monthly based on a builder's sales pace and remaining inventory in that phase — so timing matters as much as the community you choose.</p>
+
+        <h2>How Bharath compares incentives</h2>
+        <p>Rather than taking one builder's offer at face value, Bharath tracks current incentive structures across multiple active Tampa Bay communities so you can see how a given offer stacks up — and where there's room to negotiate. In most transactions, the builder pays this representation cost, not the buyer.</p>
+
+        <p class="note">Incentive structures, amounts, and eligibility change frequently and vary by builder, community, and closing timeline. Confirm current terms directly for any specific offer.</p>
+      </article>
+      <aside><LeadForm /></aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .page-hero .lede { max-width: 640px; font-size: 1.05rem; }
+  .content-grid { padding-top: 0; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  aside { position: sticky; top: 90px; }
+</style>

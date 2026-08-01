@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Florida New Homes — design tokens
+   Direction: architectural blueprint meets Florida daylight.
+   The site sells NEW CONSTRUCTION — homes that don't exist yet, only as
+   plans. The visual language leans on drafting-paper grids, floor-plan
+   linework, and a "build stages" motif (Foundation → Framing → Move-In)
+   which is a real, sequential thing in new construction, not a decorative
+   numbered list.
+   ========================================================================== */
+
+:root {
+  /* Color */
+  --ink: #1C2430;         /* charcoal-navy — headlines, footer */
+  --ink-soft: #3A4553;    /* secondary text on light */
+  --stucco: #F1E7D6;      /* warm sandy stucco — page background */
+  --paper: #FBF8F2;       /* card surfaces */
+  --gulf: #2E6B67;        /* Gulf-water teal — secondary accent, links */
+  --gulf-deep: #204E4B;
+  --sunlight: #E3A130;    /* Florida-sun gold — primary CTA */
+  --sunlight-deep: #C6811A;
+  --clay: #B5502E;        /* barrel-tile clay — sparing highlight only */
+  --line: #D8C9AE;        /* blueprint hairline / grid */
+  --line-strong: #B7A483;
+  --white: #ffffff;
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, 'Iowan Old Style', serif;
+  --font-body: 'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius: 4px;
+  --shadow: 0 1px 2px rgba(28,36,48,0.06), 0 8px 24px rgba(28,36,48,0.06);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--stucco);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  font-weight: 600;
+}
+
+h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 500; }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; color: var(--ink-soft); }
+
+a { color: var(--gulf); text-decoration: none; }
+a:hover { color: var(--gulf-deep); text-decoration: underline; }
+
+:focus-visible {
+  outline: 3px solid var(--sunlight);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gulf-deep);
+}
+
+/* Blueprint grid — signature background texture */
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-position: -1px -1px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 26px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .12s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--sunlight);
+  color: var(--ink);
+}
+.btn-primary:hover { background: var(--sunlight-deep); color: var(--ink); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn-outline:hover { background: var(--ink); color: var(--white); }
+
+/* Build-stage stepper — the site's recurring sequential motif.
+   Used in the hero, and reused literally by the concierge widget
+   to show intake progress, because new construction really does
+   move Foundation -> Framing -> Move-In. */
+.stage-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.stage-track .stage {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.stage-track .stage.is-active { color: var(--gulf-deep); font-weight: 600; }
+.stage-track .stage .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--line-strong);
+}
+.stage-track .stage.is-active .dot,
+.stage-track .stage.is-done .dot { background: var(--gulf); }
+.stage-track .rule {
+  width: 28px; height: 1px; background: var(--line-strong); margin: 0 8px;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+section { padding: 72px 0; }
+@media (max-width: 640px) { section { padding: 48px 0; } }

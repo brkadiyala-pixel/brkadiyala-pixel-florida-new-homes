@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+---
+<BaseLayout
+  title="Contact | Florida New Homes"
+  description="Reach Bharath Kadiyala for new-construction guidance in Tampa Bay, or start with the free home plan form."
+  path="/contact.html"
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk about your new home</h1>
+      <p class="lede">Call, text, or fill out the form below — Bharath follows up personally.</p>
+    </div>
+  </section>
+  <section>
+    <div class="container narrow">
+      <LeadForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .narrow { max-width: 640px; }
+</style>

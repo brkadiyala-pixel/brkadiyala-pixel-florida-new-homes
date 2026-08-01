@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  author: { '@type': 'Person', name: 'Bharath Kadiyala' },
+};
+---
+<BaseLayout
+  title={`${post.data.title} | Florida New Homes`}
+  description={post.data.description}
+  path={`/blog/${post.slug}.html`}
+  schema={schema}
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container narrow">
+      <p class="eyebrow">Guides</p>
+      <h1>{post.data.title}</h1>
+    </div>
+  </section>
+  <section>
+    <div class="container narrow article">
+      <Content />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 32px; }
+  .narrow { max-width: 720px; }
+  .article :global(h2) { margin-top: 1.6em; }
+</style>

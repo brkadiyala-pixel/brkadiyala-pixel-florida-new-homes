@@ -1,0 +1,66 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer blueprint-grid">
+  <div class="container grid">
+    <div>
+      <h3>Florida New Homes</h3>
+      <p>A real-estate advertising website presented by Bharath Kadiyala, focused on new-construction guidance across Tampa Bay.</p>
+      <a href="/about.html">About Bharath</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>
+        <strong>Bharath Kadiyala</strong><br />
+        Florida Real Estate License #BK3462426<br />
+        Affiliated with Dalton Wade, Inc.
+      </p>
+      <p>
+        <a href="tel:+18134000620">Call/Text: (813) 400-0620</a><br />
+        <a href="mailto:bharath@floridanewhomes.info">bharath@floridanewhomes.info</a>
+      </p>
+    </div>
+    <div>
+      <h3>Licensed Brokerage</h3>
+      <p>
+        Dalton Wade, Inc.<br />
+        Florida Firm License #CQ1047837<br />
+        260 1st Ave S, Suite 200<br />
+        St. Petersburg, FL 33701<br />
+        Office: (888) 668-8283
+      </p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul class="links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/new-construction.html">New Construction</a></li>
+        <li><a href="/tampa-market.html">Market</a></li>
+        <li><a href="/blog.html">Guides</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container legal">
+    <p><strong>⌂ Equal Housing Opportunity</strong> — Bharath Kadiyala, Florida Real Estate License #BK3462426 — Dalton Wade, Inc., Florida Firm License #CQ1047837</p>
+    <p>This website is an advertisement for real-estate services. Commission and brokerage compensation are negotiable and are not set by law. Builder promotions, prices, rates, credits, incentives, availability, taxes, insurance, HOA/CDD assessments, and construction timelines may change without notice. Eligibility and terms vary.</p>
+    <p>Representative or digitally enhanced images may not depict an identified property currently offered for sale. Submitting an inquiry does not create a brokerage relationship. Representation, duties, and compensation are established only through applicable written agreements.</p>
+    <p>&copy; {year} Florida New Homes. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: #cfd6dd; padding: 56px 0 24px; }
+  .site-footer h3 { color: var(--white); font-size: 1rem; margin-bottom: 12px; }
+  .site-footer p { color: #b9c2cc; font-size: 0.9rem; }
+  .site-footer a { color: #cfd6dd; }
+  .site-footer a:hover { color: var(--sunlight); }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; }
+  .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .legal { border-top: 1px solid #3a4553; padding-top: 20px; }
+  .legal p { font-size: 0.78rem; color: #93a0ab; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,17 @@
+name = "florida-new-homes-incentive-watch"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+
+[triggers]
+# Every day at 13:00 UTC (~9am Eastern). Adjust to taste.
+crons = ["0 13 * * *"]
+
+# Create once with: npx wrangler kv namespace create INCENTIVE_KV
+[[kv_namespaces]]
+binding = "INCENTIVE_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets (set with: npx wrangler secret put <NAME>)
+#   ANTHROPIC_API_KEY
+#   RESEND_API_KEY, RESEND_FROM, RESEND_TO
+#   ADMIN_TOKEN (for the manual /run test endpoint — reuse the same token as the main site)

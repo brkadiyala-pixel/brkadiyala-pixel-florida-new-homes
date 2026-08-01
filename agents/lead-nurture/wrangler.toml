@@ -1,0 +1,21 @@
+name = "florida-new-homes-lead-nurture"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+
+[triggers]
+# Once a day at 14:00 UTC. The 21-day-per-touch spacing is enforced in code
+# (src/index.js TOUCH_INTERVAL_DAYS), not by this schedule.
+crons = ["0 14 * * *"]
+
+# MUST be the same namespace id as the main site's LEADS_KV binding
+# (site/wrangler.toml) so this worker reads the leads the site writes.
+[[kv_namespaces]]
+binding = "LEADS_KV"
+id = "REPLACE_WITH_SAME_KV_NAMESPACE_ID_AS_MAIN_SITE"
+
+# Secrets (set with: npx wrangler secret put <NAME>)
+#   ANTHROPIC_API_KEY
+#   RESEND_API_KEY, RESEND_FROM, RESEND_TO
+#   ADMIN_TOKEN (manual /run test endpoint)
+#   AUTO_SEND_NURTURE = "true" | "false" (default false — drafts land in
+#     RESEND_TO for you to review/forward until you trust the drafts)

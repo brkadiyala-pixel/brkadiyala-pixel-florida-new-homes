@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+---
+<BaseLayout
+  title="How New Construction Works in Tampa Bay | Florida New Homes"
+  description="A plain-English guide to buying new construction in Tampa Bay: the process, builder incentives, contracts, and why a buyer specialist matters."
+  path="/new-construction.html"
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">New Construction 101</p>
+      <h1>How buying new construction actually works</h1>
+      <p class="lede">Buying a home that doesn't exist yet is a different process than buying resale. Here's what happens, in order.</p>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="container two-col">
+      <article>
+        <div class="stage-track" style="margin-bottom:28px;flex-wrap:wrap;">
+          <span class="stage is-done"><span class="dot"></span>1. Reserve a lot</span>
+          <span class="rule"></span>
+          <span class="stage is-active"><span class="dot"></span>2. Design &amp; contract</span>
+          <span class="rule"></span>
+          <span class="stage"><span class="dot"></span>3. Build</span>
+          <span class="rule"></span>
+          <span class="stage"><span class="dot"></span>4. Close &amp; move in</span>
+        </div>
+
+        <h2>1. Reserve a lot and floor plan</h2>
+        <p>You choose a community, a floor plan, and typically a specific homesite, then put down a reservation or earnest deposit to hold it while the purchase agreement is drafted.</p>
+
+        <h2>2. Design center and contract</h2>
+        <p>Most builders route buyers through a design center to select finishes — flooring, cabinetry, countertops, fixtures — often within a set structural allowance. The purchase contract for new construction differs from a resale contract in meaningful ways: it typically includes builder-favorable timelines, defined change-order pricing, and limited (but real) buyer protections. This is the point where having your own representative reviewing the contract, rather than relying solely on the builder's paperwork, tends to matter most.</p>
+
+        <h2>3. Construction</h2>
+        <p>Build timelines commonly run 6–12 months depending on the builder, community, and current permitting/material conditions, with periodic buyer walkthroughs at key milestones (pre-drywall is a common one worth attending in person).</p>
+
+        <h2>4. Closing and final walkthrough</h2>
+        <p>A final walkthrough identifies punch-list items before closing. Builder warranties typically cover workmanship, systems, and structural elements on different timelines — worth understanding before you sign, not after.</p>
+
+        <h2>Why builder incentives aren't one-size-fits-all</h2>
+        <p>Builders regularly offer rate buydowns, closing-cost credits, or design-center credits — but the same headline incentive can carry very different real value depending on the lot premium, current base price, and what's actually negotiable that month. Comparing incentives across communities, not just within one, is where a buyer specialist typically adds the most value — usually at no direct cost to you, since the builder pays the buyer's agent commission in most cases.</p>
+      </article>
+      <aside><LeadForm /></aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .page-hero .lede { max-width: 640px; font-size: 1.05rem; }
+  .content-grid { padding-top: 0; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  aside { position: sticky; top: 90px; }
+</style>

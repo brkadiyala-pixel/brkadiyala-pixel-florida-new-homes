@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://floridanewhomes.info/' },
+    { '@type': 'ListItem', position: 2, name: 'Communities', item: 'https://floridanewhomes.info/areas/wesley-chapel.html' },
+    { '@type': 'ListItem', position: 3, name: 'Tampa' },
+  ],
+}];
+---
+<BaseLayout
+  title="New Construction Homes in Tampa, FL | Florida New Homes"
+  description="Explore urban new-construction townhomes and infill homes in Tampa, FL with Bharath Kadiyala of Dalton Wade, Inc."
+  path="/areas/tampa.html"
+  schema={schema}
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">Communities / Tampa</p>
+      <h1>New construction in Tampa, FL</h1>
+      <p class="lede">Urban access, employment centers, and a growing supply of new townhomes and infill single-family construction.</p>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="container two-col">
+      <article>
+        <h2>Why buyers look at Tampa proper</h2>
+        <p>Buyers prioritizing commute time and walkability over lot size increasingly look at new construction inside Tampa's city limits — neighborhoods like Seminole Heights, South Tampa, and areas near Westshore have seen a steady wave of infill townhomes and single-family teardown-rebuilds, alongside larger multifamily-adjacent developments.</p>
+
+        <h2>What kinds of communities are here</h2>
+        <p>Expect attached townhome communities near employment corridors, individual infill new builds on smaller urban lots, and a handful of larger planned developments closer to the city's edges. Lot sizes are meaningfully smaller than the suburban submarkets to the north.</p>
+
+        <h2>Price ranges and ownership costs</h2>
+        <p>Tampa urban new construction commonly starts in the $400,000s for townhomes, with single-family infill homes frequently reaching $700,000 and above depending on neighborhood. HOA dues are typical for townhome communities; CDD assessments are less common inside city limits.</p>
+
+        <h2>Commute and location</h2>
+        <p>By definition, Tampa new construction offers the shortest commutes to downtown, Westshore, and the airport of any area covered here — often under 20 minutes depending on neighborhood.</p>
+
+        <p class="note">Representative information for general orientation only. Not an identified property currently offered for sale. Pricing and availability change without notice.</p>
+      </article>
+      <aside><LeadForm /></aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .page-hero .lede { max-width: 640px; font-size: 1.05rem; }
+  .content-grid { padding-top: 0; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  aside { position: sticky; top: 90px; }
+</style>

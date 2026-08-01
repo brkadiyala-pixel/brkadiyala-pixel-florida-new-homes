@@ -1,0 +1,108 @@
+<form id="leadForm" class="lead-form card">
+  <div class="row">
+    <label>
+      First name
+      <input name="firstName" type="text" required />
+    </label>
+    <label>
+      Email or phone
+      <input name="email" type="text" required placeholder="you@email.com or (813) 555-0100" />
+    </label>
+  </div>
+
+  <label>
+    Preferred area
+    <select name="area">
+      <option>Wesley Chapel</option>
+      <option>Land O' Lakes</option>
+      <option>Lutz</option>
+      <option>Odessa</option>
+      <option>Tampa</option>
+      <option>Open to options</option>
+    </select>
+  </label>
+
+  <div class="row">
+    <label>
+      Price range
+      <select name="priceRange">
+        <option>Under $350,000</option>
+        <option>$350,000–$499,999</option>
+        <option>$500,000–$699,999</option>
+        <option>$700,000+</option>
+      </select>
+    </label>
+    <label>
+      Move timeline
+      <select name="timeline">
+        <option>0–3 months</option>
+        <option>3–6 months</option>
+        <option>6–12 months</option>
+        <option>12+ months</option>
+      </select>
+    </label>
+  </div>
+
+  <label class="checkbox">
+    <input type="checkbox" name="consent" required />
+    <span>By checking this box and submitting, I consent to Bharath Kadiyala and Dalton Wade, Inc., directly or through service providers, contacting me by call, text, or email about my inquiry, including marketing messages that may use automated technology. Consent is not required to purchase real-estate services. Message and data rates may apply. Message frequency varies. Reply STOP to unsubscribe.</span>
+  </label>
+
+  <button type="submit" class="btn btn-primary">Get My Free Home Plan</button>
+  <p class="fine-print">No purchase required. Representation is established only through a separate written agreement. 🔒 We respect your privacy.</p>
+  <p id="leadFormStatus" role="status"></p>
+</form>
+
+<style>
+  .lead-form { padding: 28px; display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  label { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+  input[type="text"], select {
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 400;
+    padding: 11px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
+  }
+  .checkbox { display: grid; grid-template-columns: auto 1fr; gap: 10px; font-size: 0.75rem; font-weight: 400; color: var(--ink-soft); align-items: start; }
+  .checkbox input { margin-top: 3px; }
+  .fine-print { font-size: 0.75rem; color: var(--ink-soft); margin: 0; }
+  #leadFormStatus { font-size: 0.85rem; font-weight: 600; margin: 0; }
+</style>
+
+<script>
+  const form = document.getElementById('leadForm');
+  const status = document.getElementById('leadFormStatus');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const raw = Object.fromEntries(data.entries());
+    const emailOrPhone = String(raw.email || '');
+    const isEmail = emailOrPhone.includes('@');
+
+    const payload = {
+      firstName: raw.firstName,
+      email: isEmail ? emailOrPhone : '',
+      phone: isEmail ? '' : emailOrPhone,
+      area: raw.area,
+      priceRange: raw.priceRange,
+      timeline: raw.timeline,
+      consent: raw.consent === 'on',
+    };
+
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await res.json();
+      status.textContent = result.ok
+        ? "Thanks! Bharath will follow up shortly with your personalized home plan."
+        : (result.error || 'Something went wrong — please call (813) 400-0620.');
+      if (result.ok) form.reset();
+    } catch {
+      status.textContent = 'Something went wrong — please call (813) 400-0620.';
+    }
+  });
+</script>

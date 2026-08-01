@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://floridanewhomes.info/' },
+      { '@type': 'ListItem', position: 2, name: 'Communities', item: 'https://floridanewhomes.info/areas/wesley-chapel.html' },
+      { '@type': 'ListItem', position: 3, name: 'Wesley Chapel' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What price ranges are typical for new construction in Wesley Chapel?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Wesley Chapel spans a wide range, from attached townhomes in the mid-$300s to executive single-family homes well above $700,000. The right range depends on the specific community, lot, and builder — Bharath can narrow this down to your budget.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Are there CDD or HOA fees in Wesley Chapel new-home communities?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Most master-planned Wesley Chapel communities include a Community Development District (CDD) assessment in addition to HOA dues, since these districts fund roads, amenities, and infrastructure. Fees vary by community and should be confirmed for each specific home.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'How far is Wesley Chapel from downtown Tampa?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Wesley Chapel is roughly 25–30 minutes from downtown Tampa via I-75, depending on the specific community and traffic.' },
+      },
+    ],
+  },
+];
+---
+<BaseLayout
+  title="New Construction Homes in Wesley Chapel, FL | Florida New Homes"
+  description="Compare new-construction communities, builders, and incentives in Wesley Chapel, FL with Bharath Kadiyala of Dalton Wade, Inc."
+  path="/areas/wesley-chapel.html"
+  schema={schema}
+>
+  <section class="page-hero blueprint-grid">
+    <div class="container">
+      <p class="eyebrow">Communities / Wesley Chapel</p>
+      <h1>New construction in Wesley Chapel, FL</h1>
+      <p class="lede">One of Tampa Bay's fastest-growing new-home markets — and one of the widest ranges of builders, price points, and community styles anywhere in the region.</p>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="container two-col">
+      <article>
+        <h2>Why buyers look at Wesley Chapel</h2>
+        <p>Wesley Chapel has grown from a rural crossroads into one of the Tampa Bay area's most active new-construction markets, anchored by The Shops at Wiregrass, AdventHealth Wesley Chapel, and a growing base of employers along the SR-56 corridor. For new-home buyers, that growth shows up as options: dozens of active communities from a wide range of national and regional builders, spanning entry-level attached homes to executive estates on acre-plus homesites.</p>
+
+        <h2>What kinds of communities are here</h2>
+        <p>Wesley Chapel's new-construction landscape breaks down into a few broad categories. Large master-planned communities typically bundle amenities — clubhouses, pools, trails, sometimes golf — into the HOA and CDD structure, and offer several builders and price points within one gated or amenitized footprint. Smaller single-builder communities tend to focus on a narrower set of floor plans at a more predictable price point. And a handful of luxury enclaves offer larger homesites with fewer production-home constraints. Which structure fits best usually comes down to how much you value amenities versus lot size versus predictability of build timeline.</p>
+
+        <h2>Price ranges and ownership costs</h2>
+        <p>Wesley Chapel spans a genuinely wide range — attached townhomes and smaller single-family plans starting in the mid-$300s, up through executive homes well above $700,000 in select communities. Beyond the base price, ownership costs typically include an HOA due and, in most master-planned communities, a CDD (Community Development District) assessment that funds roads, drainage, and shared amenities. These vary meaningfully by community, so they're worth comparing line-by-line rather than assuming they're similar across neighborhoods.</p>
+
+        <h2>Commute and location</h2>
+        <p>Most Wesley Chapel communities sit within a 25–35 minute drive of downtown Tampa via I-75, with SR-56 and Bruce B. Downs Boulevard providing local access to shopping, hospitals, and schools. Commute times vary meaningfully by exact community location relative to I-75 interchanges.</p>
+
+        <h2>How Bharath can help</h2>
+        <p>Builder sales offices represent the builder, not the buyer — the same incentive on paper can carry very different real value depending on the community, the lot, and what's negotiable. Bharath compares current builder incentives across Wesley Chapel communities, walks through what a CDD/HOA structure actually means for monthly cost, and — in most cases, at no direct cost to the buyer — represents your interests through the contract and closing process.</p>
+
+        <h2>Frequently asked questions</h2>
+        <details>
+          <summary>What price ranges are typical for new construction in Wesley Chapel?</summary>
+          <p>Wesley Chapel spans a wide range, from attached townhomes in the mid-$300s to executive single-family homes well above $700,000. The right range depends on the specific community, lot, and builder — Bharath can narrow this down to your budget.</p>
+        </details>
+        <details>
+          <summary>Are there CDD or HOA fees in Wesley Chapel new-home communities?</summary>
+          <p>Most master-planned Wesley Chapel communities include a CDD assessment in addition to HOA dues. Fees vary by community and should be confirmed for each specific home.</p>
+        </details>
+        <details>
+          <summary>How far is Wesley Chapel from downtown Tampa?</summary>
+          <p>Roughly 25–30 minutes via I-75, depending on the specific community and traffic.</p>
+        </details>
+
+        <p class="note">Representative information for general orientation only. Not an identified property currently offered for sale. Builder incentives, pricing, and CDD/HOA fees change without notice — confirm current terms for any specific community.</p>
+      </article>
+
+      <aside>
+        <LeadForm />
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .page-hero .lede { max-width: 640px; font-size: 1.05rem; }
+  .content-grid { padding-top: 0; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  article details { margin: 0 0 12px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; background: var(--paper); }
+  article summary { cursor: pointer; font-weight: 600; }
+  aside { position: sticky; top: 90px; }
+</style>

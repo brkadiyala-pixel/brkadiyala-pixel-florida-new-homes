@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Admin | Florida New Homes"
+  description="Internal tools."
+  path="/admin.html"
+  noindex
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <h1>Internal tools</h1>
+      <p class="lede">Not linked from the site and blocked from search engines. Bookmark this page — you'll need your admin token (set as the ADMIN_TOKEN secret in Cloudflare) each time you use it.</p>
+
+      <div class="card block">
+        <h2>Request a review</h2>
+        <form id="reviewForm">
+          <label>Client first name <input name="clientFirstName" required /></label>
+          <label>Client email <input name="clientEmail" type="email" required /></label>
+          <label>Community <input name="community" /></label>
+          <label>Builder <input name="builder" /></label>
+          <label>Notes (something specific to mention) <textarea name="notes" rows="2"></textarea></label>
+          <button class="btn btn-primary" type="submit">Send review request</button>
+        </form>
+        <pre id="reviewOut" class="out"></pre>
+      </div>
+
+      <div class="card block">
+        <h2>Update market stats</h2>
+        <p class="fine">These numbers feed the monthly market-report generator. Pull them from Census/Redfin (or your preferred data source) once a month.</p>
+        <form id="marketForm">
+          <label>Population <input name="population" /></label>
+          <label>Population growth <input name="populationGrowth" /></label>
+          <label>Median sale price <input name="medianSalePrice" /></label>
+          <label>As-of month <input name="medianSalePriceMonth" placeholder="e.g. July 2026" /></label>
+          <label>Days on market <input name="daysOnMarket" /></label>
+          <label>Source note <input name="sourceNote" placeholder="e.g. U.S. Census Bureau + Redfin, reviewed Aug 2026" /></label>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </form>
+        <pre id="marketOut" class="out"></pre>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 48px 0; }
+  .narrow { max-width: 640px; }
+  .block { padding: 24px; margin-top: 24px; }
+  form { display: grid; gap: 12px; margin-top: 12px; }
+  label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; }
+  input, textarea { font-family: var(--font-body); padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .out { background: var(--stucco); padding: 10px; border-radius: var(--radius); font-size: 0.78rem; white-space: pre-wrap; margin-top: 12px; min-height: 20px; }
+  .fine { font-size: 0.82rem; color: var(--ink-soft); }
+</style>
+
+<script>
+  function getToken() {
+    let token = sessionStorage.getItem('adminToken');
+    if (!token) {
+      token = prompt('Admin token:') || '';
+      sessionStorage.setItem('adminToken', token);
+    }
+    return token;
+  }
+
+  async function postJSON(url, payload) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': getToken() },
+      body: JSON.stringify(payload),
+    });
+    return res.json();
+  }
+
+  document.getElementById('reviewForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    const out = document.getElementById('reviewOut');
+    out.textContent = 'Sending…';
+    out.textContent = JSON.stringify(await postJSON('/api/admin/review-request', data), null, 2);
+  });
+
+  document.getElementById('marketForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    const out = document.getElementById('marketOut');
+    out.textContent = 'Saving…';
+    out.textContent = JSON.stringify(await postJSON('/api/admin/market-stats', data), null, 2);
+  });
+</script>

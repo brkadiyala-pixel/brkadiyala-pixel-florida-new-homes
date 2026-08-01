@@ -1,0 +1,21 @@
+name = "florida-new-homes"
+compatibility_date = "2024-09-01"
+pages_build_output_dir = "dist"
+
+# Shared KV namespace — stores captured leads for the nurture agent and
+# manual review-request lookups. Create once with:
+#   npx wrangler kv namespace create LEADS_KV
+# then add the returned id below AND reuse the same id in
+# agents/lead-nurture/wrangler.toml so both projects read/write the same store.
+[[kv_namespaces]]
+binding = "LEADS_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+
+# Secrets (set with: npx wrangler pages secret put <NAME>)
+# ANTHROPIC_API_KEY   - Claude API key powering the concierge
+# BOLDTRAIL_API_KEY   - BoldTrail (kvCORE) API key or webhook shared secret
+# BOLDTRAIL_WEBHOOK_URL - BoldTrail lead intake endpoint
+# RESEND_API_KEY      - Resend API key
+# RESEND_FROM         - verified sending address, e.g. leads@floridanewhomes.info
+# RESEND_TO           - agent inbox that receives lead notifications

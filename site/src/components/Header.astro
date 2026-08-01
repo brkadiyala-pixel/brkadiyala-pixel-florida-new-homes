@@ -1,0 +1,76 @@
+---
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/new-construction.html', label: 'New Construction' },
+  { href: '/areas/wesley-chapel.html', label: 'Communities' },
+  { href: '/tampa-market.html', label: 'Market' },
+  { href: '/builder-incentives.html', label: 'Incentives' },
+  { href: '/blog.html', label: 'Guides' },
+  { href: '/about.html', label: 'About' },
+  { href: '/#lead', label: 'Contact' },
+];
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span>
+        FLORIDA NEW HOMES
+        <small>New construction, Tampa Bay</small>
+      </span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn-primary call" href="tel:+18134000620">(813) 400-0620</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+      <span class="visually-hidden">Open menu</span>
+    </button>
+  </div>
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile">
+    <ul>
+      {nav.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+  .bar { display: flex; align-items: center; gap: 24px; padding: 14px 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+  .brand:hover { text-decoration: none; }
+  .brand small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .brand-mark { color: var(--gulf); font-size: 1.4rem; }
+  nav[aria-label="Primary"] { flex: 1; }
+  nav[aria-label="Primary"] ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; justify-content: center; }
+  nav[aria-label="Primary"] a { color: var(--ink); font-size: 0.92rem; font-weight: 500; }
+  .call { font-family: var(--font-mono); font-size: 0.85rem; padding: 10px 18px; }
+  .nav-toggle { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav-toggle span { width: 22px; height: 2px; background: var(--ink); display: block; }
+  .mobile-nav { display: none; }
+
+  @media (max-width: 900px) {
+    nav[aria-label="Primary"] { display: none; }
+    .call { display: none; }
+    .nav-toggle { display: flex; }
+    .mobile-nav.is-open { display: block; border-top: 1px solid var(--line); }
+    .mobile-nav ul { list-style: none; margin: 0; padding: 8px 24px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav a { display: block; padding: 10px 0; color: var(--ink); font-weight: 500; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobileNav');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(!!open));
+  });
+</script>
